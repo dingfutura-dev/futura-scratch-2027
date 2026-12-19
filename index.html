@@ -41,20 +41,22 @@
       max-width: 430px;
       height: 100dvh;
       max-height: 920px;
-      padding: 10px 12px 12px;
+      padding: 10px 12px 10px;
       position: relative;
-      display: grid;
-      grid-template-rows: auto auto 1fr auto;
+      display: flex;
+      flex-direction: column;
       gap: 8px;
+      overflow: hidden;
     }
 
     .header {
+      flex-shrink: 0;
       text-align: center;
-      padding: 9px 10px 8px;
-      border-radius: 16px;
+      padding: 8px 10px 7px;
+      border-radius: 14px;
       background: linear-gradient(160deg, rgba(255, 224, 145, 0.16), rgba(36, 7, 11, 0.72));
       border: 1px solid rgba(246, 211, 123, 0.45);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
     }
 
     .badge {
@@ -66,12 +68,12 @@
       background: rgba(246, 211, 123, 0.18);
       color: var(--gold-bright);
       border: 1px solid rgba(246, 211, 123, 0.4);
-      margin-bottom: 3px;
+      margin-bottom: 2px;
     }
 
     h1 {
       margin: 0;
-      font-size: clamp(19px, 5.4vw, 23px);
+      font-size: clamp(18px, 5vw, 22px);
       line-height: 1.15;
       background: linear-gradient(180deg, #fff6d6 0%, var(--gold) 55%, #d49b35 100%);
       -webkit-background-clip: text;
@@ -79,24 +81,28 @@
     }
 
     .subtitle {
-      margin: 3px 0 0;
-      font-size: 11.5px;
+      margin: 2px 0 0;
+      font-size: 11px;
       color: rgba(255, 240, 214, 0.88);
     }
 
-    .status-bar {
+    /* 状态栏 + 显眼的重新洗牌按钮放在最上方，绝不会被任何东西盖住 */
+    .control-bar {
+      flex-shrink: 0;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 6px;
-      font-size: 11px;
-      padding: 6px 10px;
+      padding: 6px 8px;
       border-radius: 12px;
-      background: rgba(0, 0, 0, 0.34);
-      border: 1px solid rgba(246, 211, 123, 0.22);
+      background: rgba(0, 0, 0, 0.38);
+      border: 1px solid rgba(246, 211, 123, 0.3);
+      z-index: 20;
     }
 
     .status-text {
+      font-size: 11px;
+      color: var(--gold-bright);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -113,22 +119,48 @@
       color: var(--gold-bright);
       border: 1px solid rgba(246, 211, 123, 0.45);
       border-radius: 999px;
-      padding: 3px 8px;
+      padding: 4px 8px;
       font-size: 11px;
       cursor: pointer;
       white-space: nowrap;
     }
 
     .mini-btn.off {
-      opacity: 0.55;
+      opacity: 0.52;
+    }
+
+    .top-reshuffle-btn {
+      flex-shrink: 0;
+      width: 100%;
+      padding: 10px 14px;
+      border: none;
+      border-radius: 12px;
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #36080d;
+      background: linear-gradient(135deg, #fff1be 0%, var(--gold) 52%, var(--gold-dark) 100%);
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.42);
+      cursor: pointer;
+      z-index: 20;
+    }
+
+    .top-reshuffle-btn.pulse {
+      animation: pulseBtn 1.2s ease-in-out infinite;
+    }
+
+    @keyframes pulseBtn {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(246, 211, 123, 0.85); }
+      50% { transform: scale(1.02); box-shadow: 0 0 0 8px rgba(246, 211, 123, 0); }
     }
 
     .grid {
+      flex: 1 1 auto;
+      min-height: 0;
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       grid-template-rows: repeat(3, 1fr);
       gap: 8px;
-      min-height: 0;
       perspective: 900px;
     }
 
@@ -153,7 +185,7 @@
     }
 
     .card.locked-out {
-      opacity: 0.25;
+      opacity: 0.24;
       filter: grayscale(0.75) brightness(0.65);
       pointer-events: none;
       transform: scale(0.95);
@@ -168,7 +200,7 @@
     .prize-layer {
       position: absolute;
       inset: 0;
-      padding: 6px 6px;
+      padding: 6px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -185,7 +217,7 @@
     }
 
     .prize-emoji {
-      font-size: clamp(20px, 5.2vw, 25px);
+      font-size: clamp(20px, 5vw, 24px);
       line-height: 1.05;
     }
 
@@ -221,94 +253,90 @@
       pointer-events: none;
     }
 
-    .footer-card {
-      padding: 8px 11px;
-      border-radius: 14px;
-      background: rgba(25, 4, 7, 0.78);
-      border: 1px solid rgba(246, 211, 123, 0.36);
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      position: relative;
-      z-index: 45;
-    }
-
-    .sign-row {
-      display: flex;
-      justify-content: space-between;
-      font-size: 11.5px;
-      color: var(--gold-bright);
-    }
-
-    .reshuffle-btn {
-      width: 100%;
-      padding: 10px 14px;
-      border: none;
-      border-radius: 12px;
-      font-size: 14.5px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      color: #36080d;
-      background: linear-gradient(135deg, #fff1be 0%, var(--gold) 52%, var(--gold-dark) 100%);
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
-      cursor: pointer;
-    }
-
-    .reshuffle-btn.pulse {
-      animation: pulseBtn 1.4s ease-in-out infinite;
-    }
-
-    @keyframes pulseBtn {
-      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(246, 211, 123, 0.75); }
-      50% { transform: scale(1.02); box-shadow: 0 0 0 10px rgba(246, 211, 123, 0); }
-    }
-
-    /* 改到顶部显示，且带关闭按钮，绝不遮挡底部“重新洗牌再来一局” */
-    .toast {
-      position: fixed;
-      left: 50%;
-      top: 10px;
-      transform: translate(-50%, -170%);
-      width: calc(100% - 24px);
-      max-width: 406px;
-      padding: 10px 13px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #58101a, #210408);
-      border: 1.5px solid var(--gold);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.78);
-      color: var(--text-light);
-      z-index: 50;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .toast.show {
-      transform: translate(-50%, 0);
-    }
-
-    .toast-top {
+    .footer-sign {
+      flex-shrink: 0;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: rgba(25, 4, 7, 0.72);
+      border: 1px solid rgba(246, 211, 123, 0.25);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      font-size: 11.5px;
-      color: var(--gold);
-      margin-bottom: 3px;
+      font-size: 11px;
+      color: var(--gold-bright);
     }
 
-    .toast-close {
-      background: rgba(246, 211, 123, 0.2);
+    /* 中奖弹窗改用居中卡片，不遮挡顶部的重新洗牌按钮 */
+    .toast {
+      position: fixed;
+      left: 50%;
+      top: 52%;
+      transform: translate(-50%, -50%) scale(0.85);
+      width: calc(100% - 40px);
+      max-width: 360px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #5e111b, #230408);
+      border: 2px solid var(--gold);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.85);
+      color: var(--text-light);
+      z-index: 60;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .toast-emoji {
+      font-size: 32px;
+      margin-bottom: 4px;
+    }
+
+    .toast-title {
+      font-size: 15px;
+      font-weight: 700;
       color: var(--gold-bright);
-      border: 1px solid rgba(246, 211, 123, 0.5);
-      border-radius: 999px;
-      padding: 1px 8px;
-      font-size: 11px;
-      cursor: pointer;
+      margin-bottom: 4px;
     }
 
     .toast-msg {
       font-size: 12.5px;
-      font-weight: 600;
-      line-height: 1.32;
+      color: rgba(255, 244, 224, 0.92);
+      line-height: 1.38;
+      margin-bottom: 12px;
+    }
+
+    .toast-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .toast-btn {
+      flex: 1;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid rgba(246, 211, 123, 0.5);
+    }
+
+    .toast-btn.primary {
+      color: #36080d;
+      background: linear-gradient(135deg, #fff1be 0%, var(--gold) 52%, var(--gold-dark) 100%);
+      border: none;
+    }
+
+    .toast-btn.secondary {
+      color: var(--gold-bright);
+      background: rgba(246, 211, 123, 0.16);
     }
 
     #confetti {
@@ -325,38 +353,39 @@
   <canvas id="confetti"></canvas>
 
   <div class="toast" id="toast">
-    <div class="toast-top">
-      <span id="toastLabel">新春好运 · Bravo! 🎊</span>
-      <button class="toast-close" id="toastClose" type="button">收起</button>
-    </div>
+    <div class="toast-emoji" id="toastEmoji">🎊</div>
+    <div class="toast-title" id="toastTitle">新春好运 · Bravo!</div>
     <div class="toast-msg" id="toastMsg">你太棒了，新年大吉！</div>
+    <div class="toast-actions">
+      <button class="toast-btn secondary" id="toastClose" type="button">收起查看</button>
+      <button class="toast-btn primary" id="toastReshuffle" type="button">🔀 再来一局</button>
+    </div>
   </div>
 
   <main class="stage">
     <header class="header">
       <div class="badge">2027 限次刮卡 · 每局仅限 1 次</div>
       <h1>新年惊喜刮刮乐 · 2027</h1>
-      <p class="subtitle">用手刮一刮，测测你的新年福气！（点任意处开启音乐）</p>
+      <p class="subtitle">用手刮一刮，测测你的新年福气！（点任意处开启新年音乐）</p>
     </header>
 
-    <div class="status-bar">
+    <div class="control-bar">
       <span class="status-text" id="statusText">剩余 1 次 · 刮开即锁</span>
       <div class="btn-group">
-        <button class="mini-btn" id="bgmToggle" type="button">🎵 背景乐</button>
+        <button class="mini-btn" id="bgmToggle" type="button">🎵 新年乐</button>
         <button class="mini-btn" id="soundToggle" type="button">🔊 音效</button>
       </div>
     </div>
 
+    <button class="top-reshuffle-btn" id="reshuffleBtn" type="button">
+      🔀 重新洗牌再来一局
+    </button>
+
     <section class="grid" id="grid"></section>
 
-    <footer class="footer-card">
-      <div class="sign-row">
-        <span>À：各位新老朋友</span>
-        <span>DE：Futura门窗</span>
-      </div>
-      <button class="reshuffle-btn" id="reshuffleBtn" type="button">
-        🔀 重新洗牌再来一局
-      </button>
+    <footer class="footer-sign">
+      <span>À：各位新老朋友</span>
+      <span>DE：Futura门窗</span>
     </footer>
   </main>
 
@@ -381,9 +410,11 @@
     const bgmToggle = document.getElementById("bgmToggle");
     const soundToggle = document.getElementById("soundToggle");
     const toastEl = document.getElementById("toast");
-    const toastLabel = document.getElementById("toastLabel");
+    const toastEmoji = document.getElementById("toastEmoji");
+    const toastTitle = document.getElementById("toastTitle");
     const toastMsg = document.getElementById("toastMsg");
     const toastClose = document.getElementById("toastClose");
+    const toastReshuffle = document.getElementById("toastReshuffle");
 
     let bgmEnabled = true;
     let soundEnabled = true;
@@ -392,12 +423,19 @@
     let bgmTimer = null;
     let bgmStep = 0;
 
-    // 喜庆五声音阶循环旋律（频率 Hz）
-    const BGM_MELODY = [
-      523.25, 659.25, 783.99, 1046.5,
-      783.99, 659.25, 587.33, 783.99,
-      659.25, 523.25, 587.33, 659.25,
-      523.25, 0,      783.99, 0
+    // 喜庆经典《恭喜恭喜》副歌旋律（高音主旋律 + 轻快锣鼓节奏感）
+    // 格式: [频率Hz, 持续拍数]，0 表示休止
+    const C5 = 523.25, D5 = 587.33, E5 = 659.25, G5 = 783.99, A5 = 880.00;
+    const B4 = 493.88, A4 = 440.00, E4 = 329.63;
+    const NEW_YEAR_MELODY = [
+      [E5, 1], [E5, 1], [G5, 1], [E5, 1],
+      [D5, 1], [D5, 1], [E5, 1], [0, 1],
+      [C5, 1], [C5, 1], [E5, 1], [C5, 1],
+      [A4, 1], [A4, 1], [C5, 1], [0, 1],
+      [D5, 1], [E5, 1], [G5, 1], [A5, 1],
+      [G5, 1], [E5, 1], [D5, 1], [0, 1],
+      [C5, 1], [D5, 1], [E5, 1], [G5, 1],
+      [E5, 1], [D5, 1], [C5, 2]
     ];
 
     function getAudioCtx() {
@@ -411,33 +449,66 @@
       return audioCtx;
     }
 
-    function playBgmNote() {
+    function playNewYearNote() {
       if (!bgmEnabled || !audioCtx || audioCtx.state !== "running") return;
-      const freq = BGM_MELODY[bgmStep % BGM_MELODY.length];
+      const [freq, beats] = NEW_YEAR_MELODY[bgmStep % NEW_YEAR_MELODY.length];
+      const stepIdx = bgmStep;
       bgmStep++;
+      const now = audioCtx.currentTime;
+
+      // 喜庆小木鱼/鼓点（每两拍轻轻敲一下）
+      if (stepIdx % 2 === 0) {
+        const drum = audioCtx.createOscillator();
+        const dGain = audioCtx.createGain();
+        drum.type = "sine";
+        drum.frequency.setValueAtTime(stepIdx % 4 === 0 ? 180 : 260, now);
+        drum.frequency.exponentialRampToValueAtTime(70, now + 0.09);
+        dGain.gain.setValueAtTime(stepIdx % 4 === 0 ? 0.14 : 0.07, now);
+        dGain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+        drum.connect(dGain);
+        dGain.connect(audioCtx.destination);
+        drum.start(now);
+        drum.stop(now + 0.12);
+      }
+
       if (!freq) return;
 
-      const now = audioCtx.currentTime;
-      const osc = audioCtx.createOscillator();
+      // 双音色主旋律（温暖钟琴感）
+      const dur = 0.24 * beats;
+      const osc1 = audioCtx.createOscillator();
+      const osc2 = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
-      // 调大背景乐音量（原 0.032 -> 0.14，配合双音色更饱满）
-      osc.type = "triangle";
-      osc.frequency.setValueAtTime(freq, now);
+
+      osc1.type = "triangle";
+      osc2.type = "sine";
+      osc1.frequency.setValueAtTime(freq, now);
+      osc2.frequency.setValueAtTime(freq * 2, now); // 高八度明亮泛音
+
       gain.gain.setValueAtTime(0.002, now);
-      gain.gain.linearRampToValueAtTime(0.14, now + 0.025);
-      gain.gain.exponentialRampToValueAtTime(0.003, now + 0.34);
-      osc.connect(gain);
+      gain.gain.linearRampToValueAtTime(0.15, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.002, now + dur);
+
+      const g2 = audioCtx.createGain();
+      g2.gain.setValueAtTime(0.04, now);
+      g2.gain.exponentialRampToValueAtTime(0.001, now + dur * 0.7);
+
+      osc1.connect(gain);
+      osc2.connect(g2);
+      g2.connect(gain);
       gain.connect(audioCtx.destination);
-      osc.start(now);
-      osc.stop(now + 0.36);
+
+      osc1.start(now);
+      osc2.start(now);
+      osc1.stop(now + dur + 0.03);
+      osc2.stop(now + dur + 0.03);
     }
 
     function startBgmLoop() {
       const ctx = getAudioCtx();
       if (!ctx || !bgmEnabled) return;
       if (bgmTimer) return;
-      playBgmNote();
-      bgmTimer = setInterval(playBgmNote, 360);
+      playNewYearNote();
+      bgmTimer = setInterval(playNewYearNote, 260);
     }
 
     function stopBgmLoop() {
@@ -454,7 +525,7 @@
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
       osc.type = "triangle";
-      osc.frequency.value = 520 + Math.random() * 260;
+      osc.frequency.value = 540 + Math.random() * 260;
       gain.gain.setValueAtTime(0.08, ctx.currentTime);
       gain.gain.exponentialRampToValueAtTime(0.002, ctx.currentTime + 0.045);
       osc.connect(gain);
@@ -508,8 +579,9 @@
       return copy;
     }
 
-    function showToast(label, msg) {
-      toastLabel.textContent = label;
+    function showToast(emoji, title, msg) {
+      toastEmoji.textContent = emoji;
+      toastTitle.textContent = title;
       toastMsg.textContent = msg;
       toastEl.classList.add("show");
     }
@@ -532,7 +604,7 @@
 
     function launchConfetti() {
       const colors = ["#ffd966", "#ff4d4f", "#fff2cc", "#ff9c6e", "#ffe58f"];
-      particles = Array.from({ length: 80 }, () => ({
+      particles = Array.from({ length: 85 }, () => ({
         x: Math.random() * confettiCanvas.width,
         y: -20 - Math.random() * 140,
         w: 6 + Math.random() * 6,
@@ -653,7 +725,8 @@
 
           playWinFanfare();
           launchConfetti();
-          showToast(`${label} · ${prize.title} · Bravo! 🎊`, `${prize.desc}  ${prize.cheer}`);
+          showToast(prize.emoji, `${label} · ${prize.title}`, `${prize.desc}
+${prize.cheer}`);
           speakCheer(prize.cheer);
         };
 
@@ -709,9 +782,14 @@
 
     toastClose.addEventListener("click", hideToast);
 
+    toastReshuffle.addEventListener("click", () => {
+      if (bgmEnabled) startBgmLoop();
+      buildRound();
+    });
+
     bgmToggle.addEventListener("click", () => {
       bgmEnabled = !bgmEnabled;
-      bgmToggle.textContent = bgmEnabled ? "🎵 背景乐" : "🔇 关乐";
+      bgmToggle.textContent = bgmEnabled ? "🎵 新年乐" : "🔇 关乐";
       bgmToggle.classList.toggle("off", !bgmEnabled);
       if (bgmEnabled) startBgmLoop();
       else stopBgmLoop();
