@@ -24,62 +24,63 @@
     html, body {
       margin: 0;
       padding: 0;
-      min-height: 100%;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
       background:
-        radial-gradient(circle at 50% 0%, #8c1d28 0%, var(--bg-mid) 45%, var(--bg-deep) 100%);
+        radial-gradient(circle at 50% 0%, #8c1d28 0%, var(--bg-mid) 48%, var(--bg-deep) 100%);
       color: var(--text-light);
       font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
       display: flex;
       justify-content: center;
-      align-items: flex-start;
-      overflow-x: hidden;
+      align-items: center;
     }
 
     .stage {
       width: 100%;
-      max-width: 440px;
-      min-height: 100dvh;
-      padding: 18px 14px 104px;
+      max-width: 430px;
+      height: 100dvh;
+      max-height: 920px;
+      padding: 10px 12px 12px;
       position: relative;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+      display: grid;
+      grid-template-rows: auto auto 1fr auto;
+      gap: 8px;
     }
 
     .header {
       text-align: center;
-      padding: 14px 12px 12px;
-      border-radius: 20px;
+      padding: 9px 10px 8px;
+      border-radius: 16px;
       background: linear-gradient(160deg, rgba(255, 224, 145, 0.16), rgba(36, 7, 11, 0.72));
       border: 1px solid rgba(246, 211, 123, 0.45);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
     }
 
     .badge {
       display: inline-block;
-      font-size: 11px;
-      letter-spacing: 2px;
-      padding: 3px 10px;
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      padding: 2px 8px;
       border-radius: 999px;
       background: rgba(246, 211, 123, 0.18);
       color: var(--gold-bright);
       border: 1px solid rgba(246, 211, 123, 0.4);
-      margin-bottom: 6px;
+      margin-bottom: 3px;
     }
 
     h1 {
       margin: 0;
-      font-size: 25px;
-      line-height: 1.2;
+      font-size: clamp(19px, 5.4vw, 23px);
+      line-height: 1.15;
       background: linear-gradient(180deg, #fff6d6 0%, var(--gold) 55%, #d49b35 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.45));
     }
 
     .subtitle {
-      margin: 6px 0 0;
-      font-size: 13px;
+      margin: 3px 0 0;
+      font-size: 11.5px;
       color: rgba(255, 240, 214, 0.88);
     }
 
@@ -87,53 +88,72 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      padding: 8px 12px;
-      border-radius: 14px;
-      background: rgba(0, 0, 0, 0.32);
+      gap: 6px;
+      font-size: 11px;
+      padding: 6px 10px;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.34);
       border: 1px solid rgba(246, 211, 123, 0.22);
     }
 
-    .sound-btn {
-      background: rgba(246, 211, 123, 0.16);
+    .status-text {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .mini-btn {
+      background: rgba(246, 211, 123, 0.18);
       color: var(--gold-bright);
       border: 1px solid rgba(246, 211, 123, 0.45);
       border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 12px;
+      padding: 3px 8px;
+      font-size: 11px;
       cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .mini-btn.off {
+      opacity: 0.55;
     }
 
     .grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
+      grid-template-rows: repeat(3, 1fr);
+      gap: 8px;
+      min-height: 0;
       perspective: 900px;
     }
 
     .card {
       position: relative;
-      aspect-ratio: 4 / 3.4;
-      border-radius: 16px;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      border-radius: 14px;
       overflow: hidden;
       background: linear-gradient(145deg, #5a121b, var(--card-bg));
       border: 1.5px solid rgba(246, 211, 123, 0.65);
-      box-shadow:
-        0 10px 22px rgba(0, 0, 0, 0.45),
-        inset 0 0 0 1px rgba(255, 240, 189, 0.15);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4);
       transform-style: preserve-3d;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, filter 0.45s ease;
+      transition: transform 0.35s ease, opacity 0.4s ease, filter 0.4s ease;
     }
 
     .card.revealed {
       animation: spinPop 0.65s cubic-bezier(0.2, 0.9, 0.25, 1.15) forwards;
       border-color: var(--gold-bright);
-      box-shadow: 0 0 24px rgba(246, 211, 123, 0.55);
+      box-shadow: 0 0 20px rgba(246, 211, 123, 0.55);
     }
 
     .card.locked-out {
-      opacity: 0.26;
+      opacity: 0.25;
       filter: grayscale(0.75) brightness(0.65);
       pointer-events: none;
       transform: scale(0.95);
@@ -141,46 +161,49 @@
 
     @keyframes spinPop {
       0% { transform: rotateY(0deg) scale(1); }
-      45% { transform: rotateY(180deg) scale(1.07); }
-      100% { transform: rotateY(360deg) scale(1.02); }
+      45% { transform: rotateY(180deg) scale(1.06); }
+      100% { transform: rotateY(360deg) scale(1.01); }
     }
 
     .prize-layer {
       position: absolute;
       inset: 0;
-      padding: 10px 8px;
+      padding: 6px 6px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      gap: 4px;
+      gap: 2px;
       background: radial-gradient(circle at 50% 25%, #7c1824, #32070d);
     }
 
     .prize-tag {
-      font-size: 10px;
+      font-size: 9.5px;
       color: var(--gold);
-      letter-spacing: 1px;
-      opacity: 0.9;
+      letter-spacing: 0.8px;
     }
 
     .prize-emoji {
-      font-size: 26px;
-      line-height: 1.1;
+      font-size: clamp(20px, 5.2vw, 25px);
+      line-height: 1.05;
     }
 
     .prize-title {
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--gold-bright);
-      line-height: 1.25;
+      line-height: 1.15;
     }
 
     .prize-desc {
-      font-size: 10.5px;
-      color: rgba(255, 244, 224, 0.85);
-      line-height: 1.25;
+      font-size: 9.5px;
+      color: rgba(255, 244, 224, 0.86);
+      line-height: 1.15;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
     canvas.foil {
@@ -190,7 +213,7 @@
       height: 100%;
       touch-action: none;
       cursor: grab;
-      transition: opacity 0.45s ease;
+      transition: opacity 0.4s ease;
     }
 
     canvas.foil.fade-out {
@@ -199,33 +222,33 @@
     }
 
     .footer-card {
-      padding: 12px 14px;
-      border-radius: 16px;
-      background: rgba(25, 4, 7, 0.65);
-      border: 1px solid rgba(246, 211, 123, 0.3);
+      padding: 8px 11px;
+      border-radius: 14px;
+      background: rgba(25, 4, 7, 0.72);
+      border: 1px solid rgba(246, 211, 123, 0.32);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 7px;
     }
 
     .sign-row {
       display: flex;
       justify-content: space-between;
-      font-size: 12.5px;
+      font-size: 11.5px;
       color: var(--gold-bright);
     }
 
     .reshuffle-btn {
       width: 100%;
-      padding: 12px 16px;
+      padding: 9px 14px;
       border: none;
-      border-radius: 14px;
-      font-size: 15px;
+      border-radius: 12px;
+      font-size: 14px;
       font-weight: 700;
       letter-spacing: 1px;
       color: #36080d;
       background: linear-gradient(135deg, #fff1be 0%, var(--gold) 52%, var(--gold-dark) 100%);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.38);
       cursor: pointer;
     }
 
@@ -235,24 +258,24 @@
 
     @keyframes pulseBtn {
       0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(246, 211, 123, 0.65); }
-      50% { transform: scale(1.03); box-shadow: 0 0 0 12px rgba(246, 211, 123, 0); }
+      50% { transform: scale(1.02); box-shadow: 0 0 0 10px rgba(246, 211, 123, 0); }
     }
 
     .toast {
       position: fixed;
       left: 50%;
-      bottom: 16px;
-      transform: translate(-50%, 140%);
-      width: calc(100% - 28px);
-      max-width: 412px;
-      padding: 12px 16px;
-      border-radius: 16px;
+      bottom: 10px;
+      transform: translate(-50%, 150%);
+      width: calc(100% - 24px);
+      max-width: 406px;
+      padding: 10px 14px;
+      border-radius: 14px;
       background: linear-gradient(135deg, #4b0d15, #210408);
       border: 1.5px solid var(--gold);
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.72);
       color: var(--text-light);
       z-index: 40;
-      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .toast.show {
@@ -262,16 +285,15 @@
     .toast-top {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
+      font-size: 11px;
       color: var(--gold);
-      margin-bottom: 4px;
+      margin-bottom: 2px;
     }
 
     .toast-msg {
-      font-size: 14px;
+      font-size: 12.5px;
       font-weight: 600;
-      line-height: 1.35;
+      line-height: 1.3;
     }
 
     #confetti {
@@ -291,12 +313,15 @@
     <header class="header">
       <div class="badge">2027 限次刮卡 · 每局仅限 1 次</div>
       <h1>新年惊喜刮刮乐 · 2027</h1>
-      <p class="subtitle">用手刮一刮，测测你的新年福气！</p>
+      <p class="subtitle">用手刮一刮，测测你的新年福气！（点任意处开启音乐）</p>
     </header>
 
     <div class="status-bar">
-      <span id="statusText">本局剩余次数：1 次（刮开任一金手指即锁定）</span>
-      <button class="sound-btn" id="soundToggle" type="button">🔊 音效开</button>
+      <span class="status-text" id="statusText">剩余 1 次 · 刮开即锁</span>
+      <div class="btn-group">
+        <button class="mini-btn" id="bgmToggle" type="button">🎵 背景乐</button>
+        <button class="mini-btn" id="soundToggle" type="button">🔊 音效</button>
+      </div>
     </div>
 
     <section class="grid" id="grid"></section>
@@ -338,14 +363,25 @@
     const gridEl = document.getElementById("grid");
     const statusText = document.getElementById("statusText");
     const reshuffleBtn = document.getElementById("reshuffleBtn");
+    const bgmToggle = document.getElementById("bgmToggle");
     const soundToggle = document.getElementById("soundToggle");
     const toastEl = document.getElementById("toast");
     const toastLabel = document.getElementById("toastLabel");
     const toastMsg = document.getElementById("toastMsg");
 
+    let bgmEnabled = true;
     let soundEnabled = true;
     let hasScratchedThisRound = false;
     let audioCtx = null;
+    let bgmTimer = null;
+    let bgmStep = 0;
+
+    const BGM_MELODY = [
+      523.25, 659.25, 783.99, 1046.5,
+      783.99, 659.25, 587.33, 783.99,
+      659.25, 523.25, 587.33, 659.25,
+      523.25, 0,      783.99, 0
+    ];
 
     function getAudioCtx() {
       if (!audioCtx) {
@@ -356,6 +392,41 @@
         audioCtx.resume().catch(() => {});
       }
       return audioCtx;
+    }
+
+    function playBgmNote() {
+      if (!bgmEnabled || !audioCtx || audioCtx.state !== "running") return;
+      const freq = BGM_MELODY[bgmStep % BGM_MELODY.length];
+      bgmStep++;
+      if (!freq) return;
+
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.032, now + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.34);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.36);
+    }
+
+    function startBgmLoop() {
+      const ctx = getAudioCtx();
+      if (!ctx || !bgmEnabled) return;
+      if (bgmTimer) return;
+      playBgmNote();
+      bgmTimer = setInterval(playBgmNote, 360);
+    }
+
+    function stopBgmLoop() {
+      if (bgmTimer) {
+        clearInterval(bgmTimer);
+        bgmTimer = null;
+      }
     }
 
     function playScratchTick() {
@@ -405,6 +476,11 @@
       } catch (_) {}
     }
 
+    const unlockAudioOnce = () => {
+      if (bgmEnabled) startBgmLoop();
+    };
+    window.addEventListener("pointerdown", unlockAudioOnce, { once: true });
+
     function shuffle(arr) {
       const copy = arr.slice();
       for (let i = copy.length - 1; i > 0; i--) {
@@ -438,10 +514,10 @@
 
     function launchConfetti() {
       const colors = ["#ffd966", "#ff4d4f", "#fff2cc", "#ff9c6e", "#ffe58f"];
-      particles = Array.from({ length: 85 }, () => ({
+      particles = Array.from({ length: 80 }, () => ({
         x: Math.random() * confettiCanvas.width,
         y: -20 - Math.random() * 140,
-        w: 6 + Math.random() * 7,
+        w: 6 + Math.random() * 6,
         h: 4 + Math.random() * 5,
         vx: (Math.random() - 0.5) * 3.5,
         vy: 2.5 + Math.random() * 4.5,
@@ -485,29 +561,24 @@
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, rect.width, rect.height);
 
-      for (let i = 0; i < 160; i++) {
+      for (let i = 0; i < 120; i++) {
         ctx.fillStyle = i % 2 === 0 ? "rgba(255,255,255,0.35)" : "rgba(120,85,20,0.18)";
-        ctx.fillRect(
-          Math.random() * rect.width,
-          Math.random() * rect.height,
-          2,
-          2
-        );
+        ctx.fillRect(Math.random() * rect.width, Math.random() * rect.height, 2, 2);
       }
 
       ctx.strokeStyle = "rgba(130, 88, 18, 0.45)";
       ctx.lineWidth = 2;
-      ctx.strokeRect(5, 5, rect.width - 10, rect.height - 10);
+      ctx.strokeRect(4, 4, rect.width - 8, rect.height - 8);
 
       ctx.fillStyle = "#4d1218";
-      ctx.font = "700 15px 'PingFang SC', 'Microsoft YaHei', sans-serif";
+      ctx.font = "700 14px 'PingFang SC', 'Microsoft YaHei', sans-serif";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.fillText(label, rect.width / 2, rect.height / 2 - 8);
+      ctx.fillText(label, rect.width / 2, rect.height / 2 - 7);
 
-      ctx.font = "500 11px 'PingFang SC', 'Microsoft YaHei', sans-serif";
+      ctx.font = "500 10.5px 'PingFang SC', 'Microsoft YaHei', sans-serif";
       ctx.fillStyle = "rgba(77, 18, 24, 0.78)";
-      ctx.fillText("手指刮开 · 限1次", rect.width / 2, rect.height / 2 + 13);
+      ctx.fillText("手指刮开 · 限1次", rect.width / 2, rect.height / 2 + 12);
     }
 
     function lockOtherCards(chosenCard) {
@@ -521,7 +592,7 @@
       hasScratchedThisRound = false;
       hideToast();
       reshuffleBtn.classList.remove("pulse");
-      statusText.textContent = "本局剩余次数：1 次（刮开任一金手指即锁定）";
+      statusText.textContent = "剩余 1 次 · 刮开即锁";
       gridEl.innerHTML = "";
 
       const shuffledPrizes = shuffle(PRIZES);
@@ -559,7 +630,7 @@
           card.classList.add("revealed");
           lockOtherCards(card);
 
-          statusText.textContent = `已刮出【${label}】· 本局已锁定`;
+          statusText.textContent = `已刮出【${label}】`;
           reshuffleBtn.classList.add("pulse");
 
           playWinFanfare();
@@ -601,6 +672,7 @@
 
         canvas.addEventListener("pointerdown", (e) => {
           if (hasScratchedThisRound || finished) return;
+          if (bgmEnabled) startBgmLoop();
           isDrawing = true;
           canvas.setPointerCapture(e.pointerId);
           scratchAt(e.clientX, e.clientY);
@@ -617,16 +689,25 @@
       });
     }
 
+    bgmToggle.addEventListener("click", () => {
+      bgmEnabled = !bgmEnabled;
+      bgmToggle.textContent = bgmEnabled ? "🎵 背景乐" : "🔇 关乐";
+      bgmToggle.classList.toggle("off", !bgmEnabled);
+      if (bgmEnabled) startBgmLoop();
+      else stopBgmLoop();
+    });
+
     soundToggle.addEventListener("click", () => {
       soundEnabled = !soundEnabled;
-      soundToggle.textContent = soundEnabled ? "🔊 音效开" : "🔇 音效关";
+      soundToggle.textContent = soundEnabled ? "🔊 音效" : "🔇 静音";
+      soundToggle.classList.toggle("off", !soundEnabled);
       if (!soundEnabled && "speechSynthesis" in window) {
         window.speechSynthesis.cancel();
       }
     });
 
     reshuffleBtn.addEventListener("click", () => {
-      getAudioCtx();
+      if (bgmEnabled) startBgmLoop();
       buildRound();
     });
 
