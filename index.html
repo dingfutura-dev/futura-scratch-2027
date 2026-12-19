@@ -224,11 +224,13 @@
     .footer-card {
       padding: 8px 11px;
       border-radius: 14px;
-      background: rgba(25, 4, 7, 0.72);
-      border: 1px solid rgba(246, 211, 123, 0.32);
+      background: rgba(25, 4, 7, 0.78);
+      border: 1px solid rgba(246, 211, 123, 0.36);
       display: flex;
       flex-direction: column;
       gap: 7px;
+      position: relative;
+      z-index: 45;
     }
 
     .sign-row {
@@ -240,15 +242,15 @@
 
     .reshuffle-btn {
       width: 100%;
-      padding: 9px 14px;
+      padding: 10px 14px;
       border: none;
       border-radius: 12px;
-      font-size: 14px;
+      font-size: 14.5px;
       font-weight: 700;
       letter-spacing: 1px;
       color: #36080d;
       background: linear-gradient(135deg, #fff1be 0%, var(--gold) 52%, var(--gold-dark) 100%);
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.38);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
       cursor: pointer;
     }
 
@@ -257,24 +259,25 @@
     }
 
     @keyframes pulseBtn {
-      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(246, 211, 123, 0.65); }
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(246, 211, 123, 0.75); }
       50% { transform: scale(1.02); box-shadow: 0 0 0 10px rgba(246, 211, 123, 0); }
     }
 
+    /* 改到顶部显示，且带关闭按钮，绝不遮挡底部“重新洗牌再来一局” */
     .toast {
       position: fixed;
       left: 50%;
-      bottom: 10px;
-      transform: translate(-50%, 150%);
+      top: 10px;
+      transform: translate(-50%, -170%);
       width: calc(100% - 24px);
       max-width: 406px;
-      padding: 10px 14px;
+      padding: 10px 13px;
       border-radius: 14px;
-      background: linear-gradient(135deg, #4b0d15, #210408);
+      background: linear-gradient(135deg, #58101a, #210408);
       border: 1.5px solid var(--gold);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.72);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.78);
       color: var(--text-light);
-      z-index: 40;
+      z-index: 50;
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -285,15 +288,27 @@
     .toast-top {
       display: flex;
       justify-content: space-between;
-      font-size: 11px;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
       color: var(--gold);
-      margin-bottom: 2px;
+      margin-bottom: 3px;
+    }
+
+    .toast-close {
+      background: rgba(246, 211, 123, 0.2);
+      color: var(--gold-bright);
+      border: 1px solid rgba(246, 211, 123, 0.5);
+      border-radius: 999px;
+      padding: 1px 8px;
+      font-size: 11px;
+      cursor: pointer;
     }
 
     .toast-msg {
       font-size: 12.5px;
       font-weight: 600;
-      line-height: 1.3;
+      line-height: 1.32;
     }
 
     #confetti {
@@ -308,6 +323,14 @@
 </head>
 <body>
   <canvas id="confetti"></canvas>
+
+  <div class="toast" id="toast">
+    <div class="toast-top">
+      <span id="toastLabel">新春好运 · Bravo! 🎊</span>
+      <button class="toast-close" id="toastClose" type="button">收起</button>
+    </div>
+    <div class="toast-msg" id="toastMsg">你太棒了，新年大吉！</div>
+  </div>
 
   <main class="stage">
     <header class="header">
@@ -337,14 +360,6 @@
     </footer>
   </main>
 
-  <div class="toast" id="toast">
-    <div class="toast-top">
-      <span id="toastLabel">新春好运</span>
-      <span>Bravo! 🎊</span>
-    </div>
-    <div class="toast-msg" id="toastMsg">你太棒了，新年大吉！</div>
-  </div>
-
   <script>
     const PRIZES = [
       { emoji: "✈️", title: "歼-35 隐身战机", desc: "制空权归你，朋友圈排面拉满！", cheer: "Bravo！歼-35已列装，你太牛了！" },
@@ -368,6 +383,7 @@
     const toastEl = document.getElementById("toast");
     const toastLabel = document.getElementById("toastLabel");
     const toastMsg = document.getElementById("toastMsg");
+    const toastClose = document.getElementById("toastClose");
 
     let bgmEnabled = true;
     let soundEnabled = true;
@@ -376,6 +392,7 @@
     let bgmTimer = null;
     let bgmStep = 0;
 
+    // 喜庆五声音阶循环旋律（频率 Hz）
     const BGM_MELODY = [
       523.25, 659.25, 783.99, 1046.5,
       783.99, 659.25, 587.33, 783.99,
@@ -403,11 +420,12 @@
       const now = audioCtx.currentTime;
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
+      // 调大背景乐音量（原 0.032 -> 0.14，配合双音色更饱满）
       osc.type = "triangle";
       osc.frequency.setValueAtTime(freq, now);
-      gain.gain.setValueAtTime(0.001, now);
-      gain.gain.linearRampToValueAtTime(0.032, now + 0.03);
-      gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.34);
+      gain.gain.setValueAtTime(0.002, now);
+      gain.gain.linearRampToValueAtTime(0.14, now + 0.025);
+      gain.gain.exponentialRampToValueAtTime(0.003, now + 0.34);
       osc.connect(gain);
       gain.connect(audioCtx.destination);
       osc.start(now);
@@ -437,8 +455,8 @@
       const gain = ctx.createGain();
       osc.type = "triangle";
       osc.frequency.value = 520 + Math.random() * 260;
-      gain.gain.setValueAtTime(0.03, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.045);
+      gain.gain.setValueAtTime(0.08, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.002, ctx.currentTime + 0.045);
       osc.connect(gain);
       gain.connect(ctx.destination);
       osc.start();
@@ -456,8 +474,8 @@
         osc.type = "sine";
         const t = ctx.currentTime + idx * 0.09;
         osc.frequency.setValueAtTime(freq, t);
-        gain.gain.setValueAtTime(0.08, t);
-        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.35);
+        gain.gain.setValueAtTime(0.22, t);
+        gain.gain.exponentialRampToValueAtTime(0.003, t + 0.35);
         osc.connect(gain);
         gain.connect(ctx.destination);
         osc.start(t);
@@ -635,7 +653,7 @@
 
           playWinFanfare();
           launchConfetti();
-          showToast(`${label} · ${prize.title}`, `${prize.desc}  ${prize.cheer}`);
+          showToast(`${label} · ${prize.title} · Bravo! 🎊`, `${prize.desc}  ${prize.cheer}`);
           speakCheer(prize.cheer);
         };
 
@@ -688,6 +706,8 @@
         canvas.addEventListener("pointercancel", stopDraw);
       });
     }
+
+    toastClose.addEventListener("click", hideToast);
 
     bgmToggle.addEventListener("click", () => {
       bgmEnabled = !bgmEnabled;
